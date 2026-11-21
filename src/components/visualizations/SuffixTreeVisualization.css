@@ -1,0 +1,72 @@
+.st-vis { margin: 24px 0; border: 1px solid #d9e8f3; border-radius: 20px; overflow: hidden; background: #fff; color: #304356; font-size: 14px; line-height: 1.65; }
+.st-vis * { box-sizing: border-box; }
+.st-vis header { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 17px 20px; background: linear-gradient(115deg,#effaff,#f6f0ff); }
+.st-vis header small, .st-vis header strong { display: block; }
+.st-vis header small { color: #64748b; letter-spacing: .1em; font-size: 12px; }
+.st-vis header strong { font-size: 18px; }
+.st-body { padding: 18px; }
+.st-vis button, .st-vis select { padding: 7px 11px; border: 1px solid #d5e4f0; border-radius: 9px; background: white; color: #38516c; font: inherit; cursor: pointer; transition: background .2s, border-color .2s; }
+.st-vis header button { display: grid; place-items: center; flex-shrink: 0; padding: 10px; }
+.st-vis button:hover:not(:disabled) { border-color: #38bdf8; background: #effaff; }
+.st-vis button:focus-visible, .st-vis select:focus-visible, .st-vis input:focus-visible, .st-tree-scroll:focus-visible { outline: 3px solid #a78bfa; outline-offset: 3px; }
+.st-vis button:disabled { opacity: .4; cursor: default; }
+.st-vis button[aria-pressed=true], .st-controls .st-primary { background: #e0f4ff; color: #0369a1; border-color: #7dd3fc; }
+.st-tabs, .st-controls, .st-query-input, .st-graph-options { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+.st-vis p { margin: 8px 0; font-size: 14px; }
+.st-purpose, .st-note { color: #63758c; }
+.st-vis .st-note { font-size: 12px; }
+.st-input { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; margin: 14px 0; }
+.st-char { display: inline-flex; align-items: center; flex-direction: column; min-width: 36px; padding: 2px 8px 5px; border-radius: 8px; border: 1px solid #dce9f3; background: #f4f9fe; transition: background .4s, border-color .4s; }
+.st-char small { font-size: 10px; color: #6e829a; }
+.st-char b { font-size: 18px; font-family: ui-monospace, monospace; }
+.st-char.st-terminal { background: #fff7d6; }
+.st-char.st-char-focus { background: #ede2ff; border-color: #c4b5fd; }
+.st-char.st-char-match { background: #d1fae5; }
+.st-char.st-char-fail { background: #ffe4e6; }
+.st-query-input { gap: 20px; }
+.st-controls { margin: 14px 0; }
+.st-controls > span, .st-controls label { color: #64748b; font-size: 12px; }
+.st-explanation { min-height: 90px; border: 1px solid #d2eee5; border-radius: 12px; background: #f0fcf7; padding: 12px 16px; }
+.st-explanation-fail { background: #fff4f5; border-color: #fecdd3; }
+.st-graph-options { justify-content: space-between; margin: 14px 0 10px; font-size: 12px; color: #63758c; }
+.st-graph-options label { display: flex; align-items: center; gap: 5px; cursor: pointer; }
+.st-graph-options input { accent-color: #8b5cf6; }
+.st-tree-scroll { overflow-x: auto; border: 1px solid #e0eaf3; border-radius: 12px; background: #fff; }
+.st-tree-surface { position: relative; margin: 0 auto; }
+.st-tree-surface > svg { position: relative; z-index: 1; display: block; }
+.st-canvas { position: absolute; inset: 0; pointer-events: none; }
+.st-canvas > div { border: 0; }
+.st-edge-label { font: 14px ui-monospace, monospace; fill: #334155; }
+.st-node-label { font: 13px ui-monospace, monospace; fill: #234453; paint-order: stroke; stroke: #fff; stroke-width: 2px; stroke-linejoin: round; }
+.st-bottom { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 14px; margin: 16px 0; }
+.st-bottom > div { background: #f8fbff; border: 1px solid #e3ecf5; border-radius: 12px; padding: 12px; }
+.st-bottom p { overflow-wrap: anywhere; }
+.st-suffixes { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 8px; }
+.st-suffixes span { padding: 3px 7px; border-radius: 6px; background: #edf4fb; font-family: ui-monospace, monospace; transition: background .3s; }
+.st-suffixes .st-current-suffix { background: #ede2ff; color: #6d28d9; }
+.st-overlay { position: fixed; inset: 0; z-index: 10000; padding: 20px; background: #eff6ffef; overflow-y: auto; }
+.st-expanded { margin: 0 auto; max-width: 1150px; }
+.st-stage { display: grid; grid-template-columns: minmax(0, 1fr) 240px; gap: 14px; align-items: start; }
+.st-story { position: sticky; top: 14px; display: grid; gap: 12px; min-width: 0; }
+.st-explanation { min-height: 0; }
+.st-ledger { border: 1px solid #e5def7; border-radius: 12px; padding: 14px; background: #faf7ff; }
+.st-ledger > span { display: block; font-size: 12px; color: #6b6088; }
+.st-metric { display: block; font: 600 28px ui-monospace, monospace; color: #7c3aed; margin: 12px 0; }
+.st-tokens { display: flex; flex-wrap: wrap; gap: 5px; margin: 12px 0; }
+.st-tokens span { background: #ede9fe; border-radius: 6px; padding: 3px 7px; font-family: ui-monospace, monospace; }
+.st-current-word { padding: 8px; margin: 8px 0; background: #d1fae5; border-radius: 8px; font-family: ui-monospace, monospace; }
+.st-crossed { background: #ffe4e6; text-decoration: line-through; }
+.st-task-tabs { margin-top: 12px; }
+.st-pair { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 12px; }
+.st-details { margin-top: 14px; }
+.st-details summary { cursor: pointer; color: #62768b; font-size: 12px; }
+.st-insertion-seek { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 12px 0; }
+.st-insertion-seek small { color: #64748b; }
+.st-occurrence-rows { overflow-x: auto; padding: 10px; background: #f5fbff; border-radius: 12px; }
+.st-occurrence-rows > div { display: flex; align-items: center; gap: 3px; margin: 6px 0; }
+.st-occurrence-rows small { white-space: nowrap; margin-right: 5px; }
+.st-occurrence-rows span { font-family: ui-monospace, monospace; padding: 2px 3px; border-radius: 3px; }
+.st-occurrence-rows .st-hit { background: #a7f3d0; color: #065f46; }
+@media (max-width: 1000px) { .st-stage { grid-template-columns: minmax(0,1fr); } .st-story { position: static; grid-template-columns: repeat(auto-fit,minmax(200px,1fr)); } }
+@media (max-width: 640px) { .st-body { padding: 12px; } .st-vis header { padding: 14px; } .st-vis header strong { font-size: 16px; } .st-bottom { grid-template-columns: minmax(0,1fr); } .st-overlay { padding: 8px; } .st-char { min-width: 30px; padding-inline: 6px; } }
+@media (prefers-reduced-motion: reduce) { .st-vis * { transition: none !important; } }

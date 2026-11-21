@@ -131,7 +131,7 @@ import { CollapsibleComponent } from '../../../courseware/markdownConfig';
 如果一个结点同时有加法和乘法，应该优先加法还是优先乘法？
 </CollapsibleComponent>
 
-##### 算法马拉松33C
+##### T849450 序列分组
 
 有一个整数序列$a_{1 \ldots n}$（$n$为偶数）：定义一个构造过程为：将序列$a$的所有数以任意顺序两两分组，每一组的数相乘，得到一个长度为$n/2$的序列，要求最大化这个序列的字典序
 
@@ -143,7 +143,11 @@ import { CollapsibleComponent } from '../../../courseware/markdownConfig';
 <CollapsibleComponent title="做法">
 一个很自然的想法，每次要么选择最大的两个数，要么选择最小的两个数。
 
-那么就可以每次在线段树上二分把绝对值$\ge mid$的数放入序列，找到第$k$大。
+把正数两轮配对相乘形成数组$Q_i$，负数两两配对形成数组$P_i$
+
+这样，我们每次询问，需要在$Q_i$选前$t$个数，然后在$P_i$选前$k-t$个数
+
+二分$t$，然后用线段树/树状数组二分
 
 实现时有一些小细节需要注意
 </CollapsibleComponent>

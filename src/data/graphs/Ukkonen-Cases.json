@@ -1,0 +1,13 @@
+{
+  "cases": [
+    { "id": "abbbc", "text": "abbbc", "title": "abbbc · 延后与拆边", "purpose": "按 a → b → b → b → c → $ 追加。观察连续的 b 如何暂时共用旧路径，c 到来后又如何逐个分叉。" },
+    { "id": "abcabxabcd", "text": "abcabxabcd", "title": "abcabxabcd · 跳转", "purpose": "先完成前面的字符，再跟踪后缀链接与跨边操作；两种跳转各自省去了什么重复工作？" },
+    { "id": "aaaa", "text": "aaaa", "title": "aaaa · 一直延后", "purpose": "比较追加普通 a 和最后追加 $ 时，哪些后缀需要新建叶子。" },
+    { "id": "aaaaa", "text": "aaaaa", "title": "aaaaa · 再多一个 a", "purpose": "重新从空树开始；读完 aaaa 后，观察第五个 a。与 aaaa 案例在同一前缀后追加 $ 对照。" },
+    { "id": "abcd", "text": "abcd", "title": "abcd · 叶子一起长", "purpose": "每个普通字符都不同，先观察旧叶子边如何共享同一个右端点。" },
+    { "id": "a", "text": "a", "title": "a · 最小边界", "purpose": "从只有根的空树开始，区分第一次追加和最后追加终止符。" }
+  ],
+  "layout": { "leafGap": 96, "levelGap": 130, "padding": 60 },
+  "linkStyle": { "stroke": "#a78bfa", "lineWidth": 2, "curvature": 0.22, "directional": true, "arrowSize": 7 },
+  "colors": { "active": "#8b5cf6", "extend": "#10b981", "compare": "#f59e0b" }
+}

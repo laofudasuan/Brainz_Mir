@@ -1,0 +1,14 @@
+{
+  "cases": [
+    { "id": "aba", "text": "aba", "title": "aba · 从小树开始", "purpose": "a 既是后缀，又是 aba 的前缀；观察终止符和分裂位置。", "patterns": ["a", "ab", "aba", "aa"] },
+    { "id": "banana", "text": "banana", "title": "banana · 分支与重复", "purpose": "依次选择 ana、an、anax，先预测能否读完，以及光点会停在哪里，再逐步核对。", "patterns": ["ana", "an", "nana", "anax", "x"] },
+    { "id": "aaaa", "text": "aaaa", "title": "aaaa · 重叠出现", "purpose": "aa 的多次出现允许重叠；短后缀的终点不能丢失。", "patterns": ["aa", "aaaa", "aaaaa"] },
+    { "id": "abcd", "text": "abcd", "title": "abcd · 没有重复", "purpose": "没有非空重复子串，但仍有很多不同子串；长边不是一个字符。", "patterns": ["bc", "d", "ac"] },
+    { "id": "a", "text": "a", "title": "a · 最小边界", "purpose": "区分原串的字符与额外加入的终止符。", "patterns": ["a", "aa", "b"] },
+    { "id": "abab", "text": "abab", "title": "abab · 自己预测", "purpose": "先预测 ab 的出现位置，再到相应应用中核对最长重复与不同子串数。", "patterns": ["ab", "aba", "bab", "aa"] }
+  ],
+  "layout": { "leafGap": 105, "levelGap": 105, "padding": 55 },
+  "nodesStyle": { "size": 36, "type": "circle", "fill": "#d1fae5", "stroke": "#a7d8c8", "lineWidth": 1.5, "labelFill": "#234453", "labelFontSize": 13 },
+  "edgesStyle": { "stroke": "#7dd3fc", "lineWidth": 3, "directional": false },
+  "colors": { "focus": "#8b5cf6", "matched": "#10b981", "mismatch": "#f43f5e", "leaf": "#e0f2fe", "activeNode": "#fde68a" }
+}

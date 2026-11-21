@@ -13,23 +13,36 @@
   ],
   "pages": [
     { "id": "子串问题", "path" : "String/Substring.mdx", "x": 350, "y": 300 },
-    { "id": "后缀数组", "path" : "String/SA.mdx", "x": 580, "y": 250 },
-    { "id": "后缀自动机", "path" : "String/SAM.mdx", "x": 580, "y": 350 },
-    { "id": "压缩后缀自动机", "path" : "String/SAM-Compression.mdx", "x": 550, "y": 450 },
-    { "id": "基本子串结构", "path" : "String/Substring-Struct.mdx", "x": 400, "y": 400 },
+    { "id": "后缀树", "path" : "String/ST.mdx", "x": 580, "y": 230 },
+    { "id": "后缀数组", "path" : "String/SA.mdx", "x": 580, "y": 300 },
+    { "id": "Ukkonen 在线构造", "path" : "String/ST-Ukkonen.mdx", "x": 730, "y": 180 },
+    { "id": "后缀自动机", "path" : "String/SAM.mdx", "x": 580, "y": 370 },
+    { "id": "压缩后缀自动机", "path" : "String/SAM-Compression.mdx", "x": 450, "y": 450 },
+    { "id": "基本子串结构", "path" : "String/Substring-Struct.mdx", "x": 370, "y": 370 },
     { "id": "综合应用", "path" : "String/Suffix-Problem.mdx", "x": 730, "y": 300 },
     { "id": "子串结构", "x": 200, "y": 300 },
     { "id": "Border", "path" : "String/Border.mdx", "x": 200, "y": 400 },
     { "id": "Border性质", "path" : "String/Border-Prop.mdx", "x": 200, "y": 500 },
-    { "id": "周期", "path" : "String/Period.mdx", "x": 100, "y": 300 }
+    { "id": "周期", "path" : "String/Period.mdx", "x": 100, "y": 300 },
+    { "id": "新型等价问题", "path": "String/Substring-Equivalence.mdx", "x": 700, "y": 450 },
+    { "id": "字符重命名", "path": "String/Substring-Renaming.mdx", "x": 400, "y": 550 },
+    { "id": "笛卡尔树同构", "path": "String/Substring-Cartesian.mdx", "x": 550, "y": 550 },
+    { "id": "回文结构等价", "path": "String/Substring-Palindrome-Equivalence.mdx", "x": 700, "y": 550 }
   ],
   "edges": [
     { "source": "子串问题", "target": "数据结构", "sourceSide": "right", "targetSide": "left", "label": "后缀数据结构"},
     { "source": "数据结构", "target": "后缀数组", "sourceSide": "right", "targetSide": "left"},
+    { "source": "数据结构", "target": "后缀树", "sourceSide": "right", "targetSide": "left"},
+    { "source": "后缀树", "target": "Ukkonen 在线构造", "sourceSide": "top", "targetSide": "left"},
     { "source": "数据结构", "target": "后缀自动机", "sourceSide": "right", "targetSide": "left"},
-    { "source": "后缀自动机", "target": "压缩后缀自动机", "sourceSide": "bottom", "targetSide": "top"},
+    { "source": "后缀自动机", "target": "压缩后缀自动机", "sourceSide": "bottom", "targetSide": "right"},
     { "source": "后缀数组", "target": "综合应用", "sourceSide": "right", "targetSide": "left"},
+    { "source": "后缀树", "target": "综合应用", "sourceSide": "right", "targetSide": "left"},
     { "source": "后缀自动机", "target": "综合应用", "sourceSide": "right", "targetSide": "left"},
-    { "source": "压缩后缀自动机", "target": "基本子串结构", "sourceSide": "left", "targetSide": "bottom"}
+    { "source": "压缩后缀自动机", "target": "基本子串结构", "sourceSide": "left", "targetSide": "bottom"},
+    { "source": "综合应用", "target": "新型等价问题", "sourceSide": "bottom", "targetSide": "top", "label": "改变等价关系" },
+    { "source": "新型等价问题", "target": "字符重命名", "sourceSide": "bottom", "targetSide": "top" },
+    { "source": "新型等价问题", "target": "笛卡尔树同构", "sourceSide": "bottom", "targetSide": "top" },
+    { "source": "新型等价问题", "target": "回文结构等价", "sourceSide": "bottom", "targetSide": "top" }
   ]
 }
