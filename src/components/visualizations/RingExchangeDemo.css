@@ -1,0 +1,46 @@
+.rex-board {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(var(--columns), minmax(0, 1fr));
+  margin: .85rem 0;
+  isolation: isolate;
+}
+.rex-column {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: .45rem .1rem;
+  background: #f6fafc;
+  border-inline: 1px solid white;
+  border-radius: .6rem;
+  color: #203e54;
+  transition: background .32s;
+}
+.rex-column[data-next="true"] { background: #fff3d1; }
+.rex-column small { font-size: .8rem; }
+.rex-gain { margin-top: 4.8rem; font-size: .85rem; text-align: center; font-variant-numeric: tabular-nums; }
+.rex-tokens { position: absolute; inset: 0; pointer-events: none; }
+.rex-token {
+  position: absolute;
+  width: calc(100% / var(--columns));
+  top: 4.2rem;
+  text-align: center;
+  transition: transform .57s cubic-bezier(.28,.74,.32,1);
+}
+.rex-token[data-role="谷"] { top: 5.9rem; }
+.rex-token:not([data-role]) { top: 5rem; }
+.rex-token b {
+  display: inline-block; border-radius: .6rem; padding: .05rem .42rem;
+  color: #26415b; background: #e3ebf0; font-size: .85rem; white-space: nowrap;
+}
+.rex-token[data-role="峰"] b { background: #e4d6ff; color: #542b86; }
+.rex-token[data-role="谷"] b { background: #bfeaff; color: #174e72; }
+.rex-cut { position: absolute; inset-block: -.15rem; border-left: 3px dashed #287c68; pointer-events: none; }
+@media (max-width: 600px) {
+  .rex-demo.ring-difference > label { display: flex; margin: .5rem 0; }
+  .rex-column strong, .rex-token b, .rex-gain { font-size: .76rem; }
+  .rex-token b { padding-inline: .22rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .rex-token, .rex-column { transition: none; }
+}

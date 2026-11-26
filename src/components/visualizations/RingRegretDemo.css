@@ -1,0 +1,26 @@
+.rr-segments, .rr-guesses { display: flex; flex-wrap: wrap; gap: .45rem; margin: .5rem 0; }
+.rr-segments span { padding: .18rem .5rem; border-radius: .45rem; background: #f2f6f9; font-size: .85rem; transition: background .3s; }
+.rr-segments span[data-current="true"] { background: #ffedb2; font-weight: 650; }
+.rr-pools { --rr-row: 4.35rem; position: relative; margin-block: .8rem; }
+.rr-row { box-sizing: border-box; height: var(--rr-row); padding: .15rem .55rem; background: #f5f9fc; border-bottom: 3px solid white; border-radius: .55rem; }
+.rr-row:first-child { background: #fbf8ee; }
+.rr-row:nth-child(3) { background: #eef9f6; }
+.rr-row strong, .rr-row small { font-size: .82rem; }
+.rr-row small { margin-left: .55rem; color: #54667a; }
+.rr-piece { position: absolute; top: 1.75rem; left: 0; width: 33.3333%; text-align: center; transition: transform .52s ease-in-out; pointer-events: none; }
+.rr-piece span { display: inline-block; padding: .15rem .5rem; border-radius: .55rem; color: #144e72; background: #c6ecff; font-size: .85rem; }
+.rr-piece span[data-ticket="true"] { color: #563485; background: #e7dcff; }
+.rr-piece[data-compare="true"] span { outline: 2px dashed #6d8290; outline-offset: 2px; }
+.rr-pointer small { font-weight: 650; }
+.rr-scale { display: grid; grid-template-columns: repeat(10,1fr); position: relative; padding-bottom: 1rem; max-width: 28rem; text-align: center; }
+.rr-scale span { font-size: .85rem; color: #687887; border-bottom: 2px solid #dce4ea; }
+.rr-scale span[data-present="true"] { background: #e2f4fc; color: #204e6a; font-weight: 700; }
+.rr-scale i { position: absolute; bottom: 0; left: 0; width: 10%; font: .7rem/1 sans-serif; color: #177361; transition: transform .52s ease-in-out; }
+.rr-guesses button[aria-pressed="true"] { background: #d3f3e9; border-color: #328a77; }
+@media(max-width:600px) {
+  .ring-difference.rr-demo > label { display:flex; margin:.6rem 0; }
+  .rr-piece span { padding-inline:.3rem; }
+}
+@media(prefers-reduced-motion:reduce) {
+  .rr-piece, .rr-scale i, .rr-segments span { transition:none; }
+}

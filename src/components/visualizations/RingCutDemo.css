@@ -1,0 +1,15 @@
+.rc-demo .rc-table { border-collapse: collapse; width: 100%; background: white; text-align: center; margin: .65rem 0 1rem; table-layout: fixed; }
+.rc-table th, .rc-table td { padding: .25rem .1rem; border: 1px solid #deebf2; font-variant-numeric: tabular-nums; }
+.rc-table th { color: #2b4860; }
+.rc-table td { transition: background .3s; }
+.rc-table td[data-current="true"] { background: #d7f5ed; color: #155748; font-weight: 700; }
+.rc-segments { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); position: relative; }
+.rc-segments > div { display:grid; justify-items:center; margin:0 3px; border-radius:.55rem; padding:.3rem; background:#f1f5f7; transition:background .3s; }
+.rc-segments [data-role="峰"] { background:#ece1ff; }
+.rc-segments [data-role="谷"] { background:#d8f2ff; }
+.rc-segments i { position:absolute; inset-block:-.15rem; border-left:3px dashed #287c68; transform:translateX(-50%); transition:left .45s ease; }
+.rc-ring { width:fit-content; max-width:100%; margin:.65rem auto; overflow-x:auto; }
+.rc-notes { color:#26485f; }
+@media(prefers-reduced-motion:reduce) {
+  .rc-table td,.rc-segments > div,.rc-segments i { transition:none; }
+}

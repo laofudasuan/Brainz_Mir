@@ -1,0 +1,40 @@
+.rs-demo .rs-chart {
+  display: block;
+  width: 100%;
+  max-width: 34rem;
+  margin: .8rem auto .2rem;
+  overflow: visible;
+}
+.rs-chart text { font-family: inherit; }
+.rs-caption, .rs-tag { fill: #28455b; font-size: 12px; }
+.rs-tag { font-weight: 650; }
+.rs-rule { stroke: #d7e5ef; }
+.rs-guide { stroke: #d4e3eb; stroke-dasharray: 3 5; }
+.rs-edge {
+  stroke: #418ac1;
+  stroke-width: 2.5;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  opacity: 0;
+  transition: stroke-dashoffset .48s ease-in-out, opacity .3s;
+}
+.rs-edge[data-on="true"] { stroke-dashoffset: 0; opacity: 1; }
+.rs-piece { transition: transform .56s cubic-bezier(.25,.76,.32,1); }
+.rs-piece circle, .rs-piece rect { fill: #e6f0f6; transition: fill .4s; }
+.rs-piece rect { fill: #ffe397; }
+.rs-piece[data-role="峰"] :is(circle,rect) { fill: #d9c6ff; }
+.rs-piece[data-role="谷"] :is(circle,rect) { fill: #a6e4ff; }
+.rs-piece[data-role="平"] circle { fill: #a9ebd5; }
+.rs-value { fill: #173952; font-size: 15px; font-weight: 700; }
+.rs-ledger { display: flex; flex-wrap: wrap; gap: .5rem; }
+.rs-ledger span { padding: .18rem .65rem; border-radius: .5rem; background: #f1eaff; }
+.rs-ledger span + span { background: #e0f5ff; }
+@media (max-width: 600px) {
+  .rs-demo.ring-difference > label { display: flex; margin: .5rem 0; min-width: 0; }
+  .rs-demo select { min-width: 0; }
+  .rs-caption, .rs-tag { font-size: 15px; }
+  .rs-value { font-size: 17px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .rs-edge, .rs-piece, .rs-piece circle, .rs-piece rect { transition: none; }
+}

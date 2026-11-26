@@ -1,0 +1,14 @@
+.ring-difference {margin:1rem 0;padding:1rem;border:1px solid #cfe5f5;border-radius:14px;background:white;color:#233952}
+.ring-difference select,.ring-difference button {font:inherit;border:1px solid #bfd8ea;border-radius:8px;padding:.3rem .65rem;background:#f1faff;color:#224961;cursor:pointer;max-width:100%}
+.ring-difference button:disabled {opacity:.45;cursor:default}
+.rd-bars,.rd-cards,.rd-controls {display:flex;align-items:flex-end;gap:.5rem;flex-wrap:wrap;margin-top:.8rem}
+.rd-bars div,.rd-cards div {display:grid;gap:.25rem;text-align:center;justify-items:center}
+.rd-bars i {display:block;width:2rem;border-radius:5px 5px 0 0;transition:background .35s}
+.rd-cards div {padding:.5rem .7rem;border-radius:9px;background:#ddf5ff;transition:background .35s}
+.rd-cards div[data-peak="true"] {background:#eee5ff}
+@media(prefers-reduced-motion:reduce){.rd-cards div,.rd-bars i{transition:none}}
+.ring-difference > label {display:inline-flex;align-items:center;gap:.4rem;flex-wrap:wrap;margin:.4rem .75rem}
+.rd-bars div {padding:.2rem;border-bottom:3px solid transparent;transition:border-color .35s}
+.rd-bars div[data-active="true"] {border-color:#4f46e5}
+.rd-bars small {white-space:nowrap}
+.ring-difference .rd-bars {flex-wrap:nowrap;overflow-x:auto}
