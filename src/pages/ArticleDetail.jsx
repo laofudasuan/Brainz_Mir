@@ -35,6 +35,13 @@ const heading = Tag => function ArticleHeading({ children, ...props }) {
 }
 
 const components = {
+  Quotation: ({ author, children }) => (
+    <figure className="article-quotation">
+      <div className="quotation-rule" aria-hidden="true"><span>“</span></div>
+      <blockquote>{children}</blockquote>
+      <figcaption>{author}</figcaption>
+    </figure>
+  ),
   ...imageComponents,
   BoxWithTag: boxWithTagComponent,
   pre: CodeBlock,

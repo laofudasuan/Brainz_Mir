@@ -344,3 +344,22 @@ a.chip:hover { text-decoration: underline; text-decoration-thickness: 1px; text-
   .prose { font-size: 16.5px; }
   .site-footer-inner { grid-template-columns: minmax(0, 1fr); align-items: start; }
 }
+.article-body .article-quotation {
+  --quotation-accent: #856b45;
+  max-width: 34em;
+  margin: clamp(2.2rem, 6vw, 4rem) auto;
+  padding-inline: clamp(.25rem, 4vw, 2.25rem);
+}
+.quotation-rule { display: flex; align-items: center; gap: .85rem; color: var(--quotation-accent); }
+.quotation-rule span { height: 1.2rem; font: 3.1rem/1 Georgia, serif; }
+.quotation-rule::after { content: ""; flex: 1; height: 1px; background: currentColor; opacity: .36; }
+.article-body .article-quotation blockquote {
+  margin: 1.4rem 0 1rem;
+  padding: 0;
+  border: 0;
+  color: var(--ink);
+  font: 500 clamp(1.2rem, 2.2vw, 1.5rem)/1.95 var(--font-serif);
+  letter-spacing: .035em;
+}
+.article-quotation figcaption { display: flex; align-items: center; justify-content: flex-end; gap: .75rem; color: var(--ink-2); font: .94rem/1.6 var(--font-serif); letter-spacing: .12em; }
+.article-quotation figcaption::before { content: ""; width: 1.7rem; height: 1px; background: var(--quotation-accent); }
