@@ -20,6 +20,23 @@ Proof: 如果 $g|a, g|b$，那么 $g|(a-b)$。所以 $\gcd(a,b)|(a \bmod b)$
 
 $$\text{lcm}(a,b)=\frac{ab}{\gcd(a,b)}$$
 
+### 例题：两个数同加，怎样让最小公倍数最小？
+
+- [NOIP 2026《和弦》](https://www.luogu.com.cn/problem/P18115)（洛谷民间版）：给定两种声音的周期 $a,b$，选非负整数 $x$，让两个周期同时增加 $x$。求两种声音再次同时响起的最短间隔，即 $\operatorname{lcm}(a+x,b+x)$ 的最小值。满分范围：$1\le a,b\le 10^9$，每个输入文件有 $1\le t\le100$ 组数据。
+- [CF1152C Neko does Maths](https://codeforces.com/problemset/problem/1152/C)：同样给定 $1\le a,b\le10^9$（单组），最小化同一个式子，但输出的是达到最小值的最小 $x$，而不是最小值。
+
+不妨设 $a \ge b$，不满足直接交换即可。考虑刻画 $\text{lcm}(a+k, b+k)$，
+
+$$
+\text{lcm}(a+k, b+k) = \frac{(a+k)(b+k)}{\gcd(a+k, b+k)} = \frac{(a+k)(b+k)}{\gcd(a-b, b+k)}
+$$
+
+最后一步实际上就是一个辗转，然后另 $x = a - b$。
+
+你发现它不好直接做，于是考虑进行一些枚举 $\gcd(x, a+k) = y$。于是 $y \mid x, y \mid a+k$。
+
+然后考虑最小化分子，显然 $k$ 越小越好，另 $a+k = py$ 得到 $p = \lceil \frac{a}{y} \rceil$，于是我们可以得到此时 $k$ 的最小值，计算贡献即可。
+
 ## O(1)gcd
 
 多组询问，每次给两个不超过 $10^5$ 的数，询问他们的 gcd

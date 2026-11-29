@@ -24,19 +24,19 @@ import { CollapsibleComponent } from '../../../courseware/markdownConfig';
 - P3402 【模板】可持久化并查集
 - P3919 【模板】可持久化线段树 1（可持久化数组）
 
-##### CF543E Listening to music
-给你一个长度为n的序列$a_{1 \cdots n}$和一个**常数**m。
+##### [CF543E Listening to Music](https://www.luogu.com.cn/problem/CF543E)
+给定长度为 $n$ 的序列 $a_1,\ldots,a_n$，每次选取的窗口长度固定为 $m$。
 
-定义$F(l,x)$为区间$[l,l+m)$中$<x$的数的个数
+定义 $F(v,q)$ 为从 $v$ 开始的窗口 $[v,v+m)$ 中严格小于阈值 $q$ 的元素个数。
 
-有$m$组询问，每组询问给定$l,r,x$，询问$\min_{i=l}^{r}f(i,x)$
+共有 $s$ 次询问。每次给出 $l,r,x$，用上一次答案从 $x$ 解码得到实际阈值 $q$，求 $\min_{v=l}^{r}F(v,q)$。
 
 **强制在线**
     
 <CollapsibleComponent title="基础做法">
-对每个$i \in [1,n]$预处理把从小到大的$1 \cdots i$号元素加入数组中的线段树，其中线段树维护区间最大值，每次进行可持久化区间修改。
+线段树的叶子对应窗口起点 $v$，初始计数均为 $0$。按元素值从小到大处理：加入位置 $j$ 的元素时，对所有包含 $j$ 的合法窗口起点加 $1$，用可持久化区间修改保留版本。线段树维护的是这些计数的区间**最小值**。
     
-询问只需要在对应的线段树上查询即可。
+询问时选取恰好已加入所有 $a_j<q$ 的版本，在起点区间 $[l,r]$ 查询最小值。
 
 然而，空间限制64MB，最多只能使用$1.6*10^6$个结点。
 </CollapsibleComponent>
@@ -49,9 +49,9 @@ import { CollapsibleComponent } from '../../../courseware/markdownConfig';
     
 为了优化常数，我们进行标记永久化
 
-我们发现标记永久化之后，求一个结点的mx的式子变成了这样$mi(i)=\min( mi(lson(i)),mi(rson(i)) )+tag[i]$
+标记永久化后，内部结点 $i$ 的最小值满足 $mi(i)=\min(mi(lson(i)),mi(rson(i)))+tag[i]$。
 
-发现了什么?只要有了每个结点的mx就无需tag变量了！
+因此，内部结点的 $tag[i]$ 可以由本结点的 $mi$ 减去两个子结点中较小的 $mi$ 得出，不必另存；叶子直接记录其最小值。
     
 ###### 优化二：C++的结构体还有这种操作？
     
