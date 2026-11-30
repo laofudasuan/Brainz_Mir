@@ -18,7 +18,7 @@
     { "id": "线段树基础", "path" : "DS/Segment-Tree.mdx", "x": 300, "y": 280 },
     { "id": "函数式线段树", "path" : "DS/Segment-Tree-Functional.mdx", "x": 120, "y": 280 },
     { "id": "线段树合并", "path" : "DS/Segment-Tree-Merge.mdx", "x": 130, "y": 200 },
-    { "id": "猫树", "x": 200, "y": 400 },
+    { "id": "猫树", "path" : "DS/Segment-Tree-Cat.mdx", "x": 200, "y": 400 },
     { "id": "标记技巧", "path" : "DS/Segment-Tree-Mark.mdx", "x": 310, "y": 210 },
     { "id": "时间线段树", "link" : "Sequence-Time", "x": 300, "y": 380 },
     { "id": "兔队线段树", "x": 450, "y": 350 },

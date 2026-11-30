@@ -259,7 +259,7 @@ const GraphCanvas = forwardRef(({ width = 1000, height = 600, graphData = null, 
   // 渲染加载状态
   if (isLoading) {
     return (
-      <div style={{ width, height }} className="flex items-center justify-center bg-gray-100 rounded-xl">
+      <div style={{ width, height }} className="graph-canvas-surface flex items-center justify-center bg-gray-100 rounded-xl">
         <div className="breath" role="status">加载中...</div>
       </div>
     );
@@ -267,7 +267,7 @@ const GraphCanvas = forwardRef(({ width = 1000, height = 600, graphData = null, 
   
   // 渲染图
   return (
-    <div style={{ width, height, position: 'relative', overflow: 'hidden' }} className="bg-white rounded-xl border border-gray-300">
+    <div style={{ width, height, position: 'relative', overflow: 'hidden' }} className="graph-canvas-surface bg-white rounded-xl border border-gray-300">
       {
         renderGraphs()
       }

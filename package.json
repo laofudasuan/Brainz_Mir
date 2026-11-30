@@ -4,6 +4,7 @@
   "version": "0.0.0",
   "type": "module",
   "scripts": {
+    "check:courseware-ui": "node scripts/check-courseware-ui.mjs",
     "test": "node --test src/components/visualizations/__tests__/*.test.mjs src/data/__tests__/*.test.mjs",
     "dev": "vite",
     "build": "node --max-old-space-size=8192 ./node_modules/vite/bin/vite.js build",
@@ -37,6 +38,7 @@
     "three-forcegraph": "^1.43.0"
   },
   "devDependencies": {
+    "@babel/parser": "7.28.0",
     "@types/react": "^19.0.0",
     "@types/react-dom": "^19.0.0",
     "@vitejs/plugin-react": "^4.2.1",
@@ -45,6 +47,7 @@
     "eslint-plugin-react": "^7.33.2",
     "eslint-plugin-react-hooks": "^4.6.0",
     "eslint-plugin-react-refresh": "^0.4.5",
+    "playwright-core": "1.65.1",
     "postcss": "^8.4.33",
     "tailwindcss": "^3.4.1",
     "vite": "^5.0.8"

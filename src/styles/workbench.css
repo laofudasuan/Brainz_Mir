@@ -6,6 +6,12 @@
   --viz-border: var(--line);
   --viz-hairline: #EAE3D6;
   --viz-radius: 14px;
+  --viz-title-size: 18px;
+  --viz-body-size: 15px;
+  --viz-control-size: 14px;
+  --viz-label-size: 13px;
+  --viz-figure-value-size: clamp(var(--viz-body-size), 2.8cqi, 26px);
+  --viz-control-height: 36px;
   --viz-shadow: 0 10px 28px -22px rgb(43 38 32 / .35);
   --viz-ink: #3A342D;
   --viz-title: var(--ink);

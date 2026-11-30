@@ -16,6 +16,7 @@ const Algorithms = lazy(() => import('./pages/Algorithms'))
 const About = lazy(() => import('./pages/About'))
 const KnowledgeGraphPage = lazy(() => import('./pages/KnowledgeGraphPage'))
 const CoursewareList = lazy(() => import('./pages/CoursewareList'))
+const CoursewareUI = lazy(() => import('./pages/CoursewareUI'))
 const CoursewareDetail = lazy(() => import('./pages/CoursewareDetail'))
 const VisualizationsIndex = lazy(() => import('./pages/VisualizationsIndex'))
 const VisualizationsDetail = lazy(() => import('./pages/VisualizationsDetail'))
@@ -48,6 +49,7 @@ export default function App() {
           <Route path="/about" element={<About />} />
           <Route path="/knowledge-graph" element={<KnowledgeGraphPage />} />
           <Route path="/courseware" element={<CoursewareList />} />
+          <Route path="/design/courseware" element={<CoursewareUI />} />
           <Route path="/courseware/:id" element={<CoursewareDetail />} />
           <Route path="/visualizations" element={<VisualizationsIndex />} />
           <Route path="/visualizations/:slug" element={<VisualizationsDetail />} />

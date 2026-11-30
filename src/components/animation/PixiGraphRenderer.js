@@ -484,6 +484,7 @@ export class PixiGraphRenderer {
         labelObject.text = node.label;
         labelObject.style.fill = nodeStyle?.labelFill || 0xffffff;
         labelObject.style.fontSize = nodeStyle?.labelFontSize || 14;
+        if (nodeStyle.labelFontFamily) labelObject.style.fontFamily = nodeStyle.labelFontFamily;
       } else {
         this.createNodeLabelElement(nodeId, node);
       }
@@ -709,6 +710,7 @@ export class PixiGraphRenderer {
         labelObject.text = label;
         labelObject.style.fill = edgeStyle?.labelFill || 0x000000;
         labelObject.style.fontSize = edgeStyle?.labelFontSize || 14;
+        if (edgeStyle.labelFontFamily) labelObject.style.fontFamily = edgeStyle.labelFontFamily;
         
         // 更新位置
         const ratio = edgeStyle?.labelPosition !== undefined ? edgeStyle.labelPosition : 0.5;
@@ -1175,6 +1177,7 @@ export class PixiGraphRenderer {
       text: node.label,
       style: {
         fontSize: nodeStyle?.labelFontSize || 15,
+        ...(nodeStyle.labelFontFamily && { fontFamily: nodeStyle.labelFontFamily }),
         fill: nodeStyle?.labelFill || 0x000000,
         align: 'center'
       }
@@ -1214,6 +1217,7 @@ export class PixiGraphRenderer {
       text: label,
       style: {
         fontSize: style?.labelFontSize || 14,
+        ...(style?.labelFontFamily && { fontFamily: style.labelFontFamily }),
         fill: style?.labelFill || 0x000000,
         align: 'center'
       }

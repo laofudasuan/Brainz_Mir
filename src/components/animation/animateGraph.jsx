@@ -75,7 +75,14 @@ const AnimateGraph = forwardRef(({
       indicatorRendererRef.current = new IndicatorRenderer(indicatorCanvas, width, height);
       
       // 创建PixiGraphRenderer实例，并传入回调函数替代setTimeout初始化
-      const graphRenderer = new PixiGraphRenderer(width, height, backgroundImage, nodesStyle, edgesStyle, (renderer) => {
+      const frame = svgContainer.closest('.demo-ui-demo');
+      const labelStyle = {};
+      if (frame) {
+        const css = getComputedStyle(frame);
+        labelStyle.labelFontFamily = css.fontFamily;
+        labelStyle.labelFontSize = parseFloat(css.getPropertyValue('--viz-label-size'));
+      }
+      const graphRenderer = new PixiGraphRenderer(width, height, backgroundImage, { ...labelStyle, ...nodesStyle }, { ...labelStyle, ...edgesStyle }, (renderer) => {
         // 获取SVG元素并添加到容器中
         const svgElement = renderer.getSVGElement();
         if (svgElement && svgContainer) {
